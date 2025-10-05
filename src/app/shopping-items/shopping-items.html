@@ -1,0 +1,68 @@
+@if (isAddingItem) {
+  <app-new-item
+    (close)="onCloseAddItem()"
+    (add)="onAddItem($event)"/>
+}
+
+<div class="shopping-container">
+  <aside class="control-panel">
+    <div class="panel-header">
+      <h2>Lista de Compras</h2>
+    </div>
+
+    <div class="stats-card">
+      <div class="stat-item">
+        <span class="number">{{ pendingCount }}</span>
+        <span class="label">pendentes</span>
+      </div>
+      <div class="divider">|</div>
+      <div class="stat-item">
+        <span class="number">{{ purchasedCount }}</span>
+        <span class="label">comprados</span>
+      </div>
+    </div>
+
+    <div class="filters-section">
+      <h3>Filtrar por:</h3>
+      <div class="filters">
+        <button (click)="onFilterChange('all')" [class.active]="filter === 'all'">Todos</button>
+        <button (click)="onFilterChange('pending')" [class.active]="filter === 'pending'">Pendentes</button>
+        <button (click)="onFilterChange('purchased')" [class.active]="filter === 'purchased'">Comprados</button>
+      </div>
+    </div>
+
+    <div class="add-section">
+      <button class="add-btn" (click)="onStartAddItem()">
+        <span class="btn-icon">➕</span>
+        Adicionar Item
+      </button>
+    </div>
+  </aside>
+
+  <main class="items-panel">
+    <div class="items-header">
+      <h3>{{ filter === 'all' ? 'Todos os itens' : filter === 'pending' ? 'Itens pendentes' : 'Itens comprados' }}</h3>
+      <span class="items-count">{{ items.length }} {{ items.length === 1 ? 'item' : 'itens' }}</span>
+    </div>
+
+    <div class="items-list">
+      @if (items.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h4>{{ filter === 'all' ? 'Nenhum item na lista!' : filter === 'pending' ? 'Nenhum item pendente!' : 'Nenhum item comprado ainda!' }}</h4>
+          <p>{{ filter === 'all' ? 'Adicione alguns itens para começar.' : filter === 'pending' ? 'Que tal comprar alguns itens?' : 'Continue comprando!' }}</p>
+        </div>
+      } @else {
+        <ul>
+          @for (item of items; track item.id) {
+            <app-shopping-item
+              [item]="item"
+              (toggle)="onToggleItem($event)"
+              (remove)="onRemoveItem($event)">
+            </app-shopping-item>
+          }
+        </ul>
+      }
+    </div>
+  </main>
+</div>

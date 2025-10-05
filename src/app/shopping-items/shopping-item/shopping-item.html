@@ -1,0 +1,12 @@
+<li [class.completed]="item.comprado">
+  <div class="item-info">
+    <h3>{{ item.nome }}</h3>
+    <p>{{ item.quantidade }} {{ item.unidade }} - {{ item.categoria }}</p>
+  </div>
+  <div class="item-actions">
+    <button (click)="onToggleItem()" [class.purchased]="item.comprado">
+      {{ item.comprado ? 'Desfazer' : 'Comprar' }}
+    </button>
+    <button (click)="onRemoveItem()" class="remove">Remover</button>
+  </div>
+</li>
